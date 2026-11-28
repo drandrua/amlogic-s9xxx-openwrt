@@ -12,11 +12,10 @@ on:
       source_branch:
         description: "Select the source branch"
         required: false
-        default: "all"
+        default: "openwrt_openwrt-25.12"
         type: choice
         options:
-          - all
-          - openwrt_main
+          - openwrt_openwrt-25.12
           - lede_master
           - immortalwrt_master
       openwrt_board:
