@@ -21,3 +21,11 @@ fi
 # golang 升级 (mosdns/sing-box 编译需要新版 go)
 rm -rf feeds/packages/lang/golang
 git clone --depth=1 https://github.com/sbwml/packages_lang_golang -b 24.x feeds/packages/lang/golang
+
+# ---------- 3. clone awg 3.1 三件套 (源码集成, 内核模块与固件天然匹配) ----------
+# 注意: 必须分别 clone 到 package/ 根下, 不能整体放一个子目录, 否则编译系统不识别
+git clone --depth=1 https://github.com/Slava-Shchipunov/awg-openwrt.git /tmp/awg-src
+cp -r /tmp/awg-src/kmod-amneziawg      package/kmod-amneziawg
+cp -r /tmp/awg-src/amneziawg-tools     package/amneziawg-tools
+cp -r /tmp/awg-src/luci-proto-amneziawg package/luci-proto-amneziawg
+rm -rf /tmp/awg-src
