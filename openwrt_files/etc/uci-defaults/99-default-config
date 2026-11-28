@@ -1,0 +1,22 @@
+#!/bin/sh
+# 99-default-config —— 首次启动写入旁路由默认配置
+
+# 1) 固定 LAN 管理 IP 为 192.168.10.188/24
+uci set network.lan.ipaddr='192.168.10.188'
+uci set network.lan.netmask='255.255.255.0'
+
+# 2) 关闭 LAN 的 DHCP 服务（不抢主路由 DHCP）
+uci set dhcp.lan.ignore='1'
+
+# 3) 关闭 IPv6 RA / DHCPv6 通告（旁路由不主动下发地址）
+uci set dhcp.lan.ra='disabled'
+uci set dhcp.lan.dhcpv6='disabled'
+
+# 4) 可选：指定上游网关/DNS（按你的主路由网段调整，示例假设主路由在 192.168.10.1）
+# uci set network.lan.gateway='192.168.10.1'
+# uci set network.lan.dns='192.168.10.1'
+
+uci commit network
+uci commit dhcp
+
+exit 0
