@@ -1,0 +1,54 @@
+# ===== OpenWrt 25.12 稳定分支 斐讯N1(s905d) 配置 =====
+# 目标平台: armsr/armv8 (generic), 内核 6.12.y
+
+CONFIG_TARGET_armsr=y
+# CONFIG_TARGET_armsr_armv7 is not set
+CONFIG_TARGET_armsr_armv8=y
+# CONFIG_TARGET_MULTI_PROFILE is not set
+CONFIG_TARGET_armsr_armv8_DEVICE_generic=y
+CONFIG_TARGET_ROOTFS_TARGZ=y
+
+# ===== 必要组件 =====
+CONFIG_PACKAGE_block-mount=y
+CONFIG_PACKAGE_fdisk=y
+CONFIG_PACKAGE_luci=y
+CONFIG_PACKAGE_luci-i18n-base-zh-cn=y
+CONFIG_PACKAGE_luci-app-vnstat2=y
+CONFIG_PACKAGE_luci-i18n-vnstat2-zh-cn=y
+CONFIG_PACKAGE_vnstat2=y
+CONFIG_PACKAGE_bind-dig=y
+CONFIG_PACKAGE_nano=y
+CONFIG_PACKAGE_tcpdump=y
+CONFIG_PACKAGE_nmap=y
+CONFIG_PACKAGE_curl=y
+CONFIG_PACKAGE_bash=y
+
+# ===== 内网穿透 frpc =====
+CONFIG_PACKAGE_frpc=y
+CONFIG_PACKAGE_luci-app-frpc=y
+
+# ===== 组网 zerotier =====
+CONFIG_PACKAGE_zerotier=y
+
+# ===== podkop 分流（依赖一并带上）=====
+CONFIG_PACKAGE_sing-box=y
+CONFIG_PACKAGE_jq=y
+CONFIG_PACKAGE_coreutils-base64=y
+CONFIG_PACKAGE_kmod-tun=y
+CONFIG_PACKAGE_kmod-nft-tproxy=y
+
+# ===== 内核模块 =====
+CONFIG_PACKAGE_kmod-usb-storage=y
+CONFIG_PACKAGE_kmod-usb-storage-uas=y
+CONFIG_PACKAGE_kmod-fs-ext4=y
+CONFIG_PACKAGE_kmod-fs-vfat=y
+CONFIG_PACKAGE_kmod-nls-cp437=y
+CONFIG_PACKAGE_kmod-nls-iso8859-1=y
+CONFIG_PACKAGE_kmod-nls-utf8=y
+
+# ===== 常用工具 =====
+CONFIG_PACKAGE_luci-ssl=y
+CONFIG_PACKAGE_luci-compat=y
+CONFIG_PACKAGE_coreutils=y
+CONFIG_PACKAGE_coreutils-nohup=y
+CONFIG_PACKAGE_wget-ssl=y
